@@ -1,0 +1,72 @@
+{
+	"name": "sveltekit-lanyard",
+	"version": "0.1.0",
+	"description": "A Svelte 5 library for integrating Discord Lanyard API with type-safe WebSocket and REST support",
+	"author": "Mufaro <contact@mufaro.dev>",
+	"license": "MIT",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/mufarodev/sveltekit-lanyard.git"
+	},
+	"homepage": "https://github.com/mufarodev/sveltekit-lanyard#readme",
+	"scripts": {
+		"build": "svelte-package -i ./src/ && publint",
+		"prepare": "svelte-kit sync || echo ''",
+		"prepack": "svelte-kit sync && svelte-package -i ./src/ && publint",
+		"prepublishOnly": "npm run check && npm run build",
+		"check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
+		"check:watch": "svelte-kit sync && svelte-check --tsco```nfig ./tsconfig.json --watch",
+		"format": "prettier --write .",
+		"lint": "prettier --check .",
+		"changeset": "changeset",
+		"changeset:version": "changeset version",
+		"changeset:publish": "changeset publish",
+		"version": "npm run build && git add -A",
+		"postversion": "git push && git push --tags"
+	},
+	"sideEffects": false,
+	"files": [
+		"dist",
+		"!dist/**/*.test.*",
+		"!dist/**/*.spec.*",
+		"src"
+	],
+	"svelte": "./dist/index.svelte.js",
+	"types": "./dist/index.svelte.d.ts",
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./dist/index.svelte.d.ts",
+			"svelte": "./dist/index.svelte.js",
+			"default": "./dist/index.svelte.js"
+		}
+	},
+	"peerDependencies": {
+		"svelte": "^5.0.0"
+	},
+	"dependencies": {
+		"esm-env": "^1.1.1"
+	},
+	"devDependencies": {
+		"@changesets/cli": "^2.29.7",
+		"@sveltejs/kit": "^2.43.2",
+		"@sveltejs/package": "^2.5.4",
+		"discord-api-types": "^0.38.31",
+		"prettier": "^3.6.2",
+		"prettier-plugin-svelte": "^3.4.0",
+		"publint": "^0.3.13",
+		"svelte": "^5.39.5",
+		"svelte-check": "^4.3.2",
+		"typescript": "^5.9.2"
+	},
+	"keywords": [
+		"svelte",
+		"sveltekit",
+		"svelte5",
+		"lanyard",
+		"discord",
+		"presence",
+		"websocket",
+		"api"
+	]
+}
